@@ -5,7 +5,7 @@
 #include <AUI/Util/UIBuildingHelpers.h>
 #include <AUI/View/AButton.h>
 #include <fstream>
-#include <eeg_data_flow/serial/SerialPort.hpp>
+#include <CppLinuxSerial/SerialPort.hpp>
 #include <AUI/View/ATabView.h>
 #include <iostream>
 #include "mainWindow.h"
