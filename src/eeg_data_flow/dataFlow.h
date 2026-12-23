@@ -1,15 +1,15 @@
 //
-// Created by iridescent on 28.04.22.
-//
-
-#include <AUI/Common/SharedPtrTypes.h>
-#include <AUI/Common/AVector.h>
-#include <glm/vec2.hpp>
-
 #ifndef EEG_PROJ_DATAFLOW_H
 #define EEG_PROJ_DATAFLOW_H
 
-#endif //EEG_PROJ_DATAFLOW_H
+#include <atomic>
+#include <condition_variable>
+#include <mutex>
+#include <thread>
+#include <vector>
+
+#include <glm/vec2.hpp>
+
 class DataFlow {
 public:
     DataFlow(unsigned int pointsNum);
@@ -21,10 +21,17 @@ public:
     void setRecordMode();
     bool getRecordMode();
     unsigned int getDataLength();
+
 private:
+    void startRecordThread();
+
     std::thread rThread;
     std::mutex mutex;
-    bool dataChanged = false;
+    std::mutex recordThreadMutex;
+    std::condition_variable dataChangedCondition;
+    std::atomic<bool> dataChanged{false};
     bool recordMode = false;
     std::vector<glm::vec2> data;
 };
+
+#endif // EEG_PROJ_DATAFLOW_H
